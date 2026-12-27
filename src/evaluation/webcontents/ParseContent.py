@@ -3,14 +3,14 @@
 #pip install --force-reinstall -v "numpy==1.26.4"
 #pip install transformers
 
-
+import locate
 import sys
 
 sys.path.append("../../")
 import DBHandler
 import requests
 import time
-from locate import get_country
+
 
 #from googletrans import Translator
 from bs4 import BeautifulSoup
@@ -147,8 +147,8 @@ class ParseContent:
     
 
     def getCountry(self, url):
-        risques = {"KP", "RU", "CN", -1} #pays à risque / pas d'information
-        pays = get_country(url)
+        risques = {"kp", "ru", "cn", -1} #pays à risque / pas d'information
+        pays = url[-2:]
         return 1 if pays in risques else 0
 
     #used in the crawler

@@ -30,6 +30,7 @@ class APIAnalyzer:
         self.driver = webdriver.Chrome(service=Service(), options=self.options)
 
     def analyze_url(self, url):
+        print(url)
         self.driver.get(url)
         time.sleep(5)  # Let the time top api request to be fully executed.
 

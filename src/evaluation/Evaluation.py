@@ -95,9 +95,9 @@ class Evaluation:
             
             score_final=score_final/100
             toxic = 1 if score_final > self.seuil else 0
-            # print(f"element : {element}")
-            # print(f"Score final :{score_final}")
-            # print(f"Toxic: {toxic}")
+            print(f"element : {element}")
+            print(f"Score final :{score_final}")
+            print(f"Toxic: {toxic}")
             self.dbh.query("INSERT OR IGNORE INTO ALL_URL_FINAL (URL,NB_API,NB_ORIGIN_API,COUNTRY,NB_TOXIC_WEBCONTENT,NB_POWER_WORD,PAGERANK,LINKFARM,TOXIC,SCORE) VALUES(?,?,?,?,?,?,?,?,?,?)",(element,dico_Api[element][0],dico_Api[element][1], dico_country[element], dico_webcontent[element][1],dico_webcontent[element][0],dico_page_rank[element][0], dico_page_rank[element][1],toxic,score_final) )
             #print(element , " : PageRank: ", dico_page_rank[element][0], " \nScore Pr: ", score_pagerank)
         return self.dbh.query("SELECT * FROM ALL_URL_FINAL")

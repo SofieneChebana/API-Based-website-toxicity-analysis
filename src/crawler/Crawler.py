@@ -14,7 +14,8 @@ import DBHandler
 import API
 
 from bs4 import BeautifulSoup
-from googletrans import Translator
+#from googletrans import Translator
+from deep_translator import GoogleTranslator
 
 class Crawler:
 
@@ -34,7 +35,7 @@ class Crawler:
         self.cursor2 = self.connection2.cursor()
         self.parse = ParseContent.ParseContent(True)
         self.api = API.APIAnalyzer()
-        self.translator =Translator()
+        self.translator =GoogleTranslator()
         #self.cursor.execute("CREATE TABLE IF NOT EXISTS LIST_URL(URL TEXT NOT NULL,PROFONDEUR INT NOT NULL,FROM_SAFE INT NOT NULL,UNIQUE(URL))")
         #print(self.cursor.fetchall())
         

@@ -7,9 +7,10 @@ from sklearn.metrics import accuracy_score, f1_score
 class Model:
 
     def __init__(self, data):
-
-        X = [[element[0], element[1], element[2], element[3], element[4], element[6]] for element in data]
+        print(data)
+        X = [[element[0], element[1], element[2], element[3], element[4], element[6]] for element in data] #(nb_api, origin_api, country, webcontent, pagerank, score)
         X = np.array(X)
+        
         y = [element[5] for element in data] #Labellisation of the data.
         #X.reshape(-1, 1)
 
@@ -23,7 +24,9 @@ class Model:
 
     
     def train(self):
-
+        print("prout")
+        print(self.X_train)
+        print(self.y_train)
         self.clf = svm.SVC()
         self.clf.fit(self.X_train, self.y_train)
 
@@ -35,9 +38,9 @@ class Model:
 
         print("Number of samples        : ", len(self.X_train))
         print("Number of toxic url      : ", sum(self.y_train))
-        print("Number of non toxic url  :",  len(self.y_train) - sum(self.y_train))
+        print("Number of non toxic url  :" , len(self.y_train) - sum(self.y_train))
         print("Accuracy                 : ", accuracy_score(self.y_test, y_predict))
-        print("F1-Score                 :", f1_score(self.y_test, y_predict))
+        print("F1-Score                 :" , f1_score(self.y_test, y_predict))
 
 
 

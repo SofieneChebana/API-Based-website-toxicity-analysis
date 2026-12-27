@@ -36,7 +36,7 @@ def check(label, url):
 	nb_api_toxiques = data[2]
 	country = data[3]
 	webContent = data[4]
-	nbPowerWord = data[5]
+	#nbPowerWord = data[5]
 	mediane = data[6]
 	
 	toxic = data[8]
@@ -48,7 +48,8 @@ def check(label, url):
 		label['text'] = "This page is toxic. \n Final score : "+ final_score
 		label.config(fg = "red")
 		if dbh.query("SELECT COUNT(*) FROM ALL_URL_FINAL WHERE URL = ?", (url,) ) == 0:
-			dbh.query("INSERT OR IGNORE INTO ALL_URL_FINAL (URL,NB_API,NB_ORIGIN_API,COUNTRY,NB_TOXIC_WEBCONTENT,NB_POWER_WORD,PAGERANK,LINKFARM,TOXIC,SCORE) VALUES(?,?,?,?,?,?,?,?,?,?)",(url,nb_api,nb_api_toxiques, country, webContent,nbPowerWord,mediane, 0, toxic, final_score))
+			dbh.query("INSERT INTO ALL_URL_SAFE (URL, SCORE) VALUES (?, ?)", (url, final_score) )
+			dbh.query("INSERT OR IGNORE INTO ALL_URL_FINAL (URL,NB_API,NB_ORIGIN_API,COUNTRY,NB_TOXIC_WEBCONTENT,PAGERANK,LINKFARM,TOXIC,SCORE) VALUES(?,?,?,?,?,?,?,?,?)",(url,nb_api,nb_api_toxiques, country, webContent, mediane, 0, 1, final_score))
 		
 	
 	else:
@@ -56,6 +57,7 @@ def check(label, url):
 		label.config(fg = "green")
 		if dbh.query("SELECT COUNT(*) FROM ALL_URL_FINAL WHERE URL = ?", (url,) ) == 0:
 			dbh.query("INSERT INTO ALL_URL_SAFE (URL, SCORE) VALUES (?, ?)", (url, final_score) )
+			dbh.query("INSERT OR IGNORE INTO ALL_URL_FINAL (URL,NB_API,NB_ORIGIN_API,COUNTRY,NB_TOXIC_WEBCONTENT,PAGERANK,LINKFARM,TOXIC,SCORE) VALUES(?,?,?,?,?,?,?,?,?)",(url,nb_api,nb_api_toxiques, country, webContent, mediane, 0, 0, final_score))
 	
 	dbh.disconnect()
 	

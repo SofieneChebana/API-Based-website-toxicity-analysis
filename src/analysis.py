@@ -9,10 +9,6 @@ from selenium.webdriver.chrome.options import Options
 import re
 import tldextract
 
-
-
-TOXICITY_TRESHOLD = 2.5  # Un site est toxique si son score dépasse ce seuil.
-
 def get_api_info(url):
     options = Options()
     options.add_argument("--headless=new")
@@ -75,17 +71,16 @@ def isToxic(data, filepath: str) -> bool:
     """
 
     url = data[0]
+    print(url)
     nb_api = data[1]
     nb_api_toxiques = data[2]
     country = data[3]
     webContent = data[4]
-    nbPowerWord = data[5]
-    mediane = data[6]
-        
-    toxic = data[8]
+    #nbPowerWord = data[5]
+    pagerank = data[6]
     final_score = data[9]
 
-    x = [[nb_api],[nb_api_toxiques],[country],[webContent],[nbPowerWord],[mediane],[final_score]]
+    x = [[nb_api],[nb_api_toxiques],[country],[webContent],[pagerank],[final_score]]
     x = np.array(x)
     x.reshape(-1, 1)
 
@@ -93,10 +88,8 @@ def isToxic(data, filepath: str) -> bool:
         clf = pickle.load(f)
         
         if clf.predict(x) == 0:
-            print("Toxic!")
             return True
         else:
-            print("Safe.")
             return False
         
 
