@@ -4,26 +4,13 @@ Projet de Master Informatique à l'université de Caen Normandie pour l'année 2
 
 "API Based Website Toxicity analytics".
 
-<h2>Instructions:</h2>
+<h2>Instructions with Docker (Recommended):</h2>
+1) Go at the root of the project and type :
 
-1) You will need to install all the dependencies by typing at the root of the project:
- ```
- "pip install -r requirements.txt"
 ```
-2) To open the main program that will let you visualize the classification of the pages from 'projet.db', go to src/ and type :
-  ```
-  "python3 main.py"
-  ```
-3) To test the toxicity of an url using the model, go to src/ and type :
-  ```
-    "python3 urlTester.py".
-  ```
-The result will be registered in the 'projet.db' database.
-
-4) To begin a new training for the model, go to src/ and type :
-  ```
-   "python3 model.py"
-  ```
+ docker compose up --build 
+```
+2) The app is hosted at 127.0.0.1:5500
 
 <h2>Screenshots</h2>
 
