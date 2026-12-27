@@ -1,0 +1,22 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      SQLITE_PATH: /app/dataset/bdd/projet.db
+    volumes:
+      - ./dataset:/app/dataset:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    ports:
+      - "127.0.0.1:5500:80"
+    depends_on:
+      - api
+    restart: unless-stopped

@@ -7,7 +7,7 @@ source_dir = os.path.join(current_dir,"../")
 sys.path.insert(1,source_dir)
 import DBHandler
 
-SQLITE_PATH = "../../dataset/bdd/projet.db"
+SQLITE_PATH = os.getenv("SQLITE_PATH")
 app = FastAPI()
 
 app.add_middleware(
